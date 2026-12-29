@@ -32,7 +32,10 @@
 </template>
 
 <script>
-import {bookData} from "./tunebooks.json";
+import tunebooks from './tunebooks.json'
+import { createTuneSearch } from './tuneSearch.mjs'
+
+const searchTunes = createTuneSearch(tunebooks)
 
 export default {
   name: 'HelloWorld',
@@ -40,32 +43,8 @@ export default {
     return {message: ''}
   },
   computed: {
-    tuneInfo: function(message) {
-      console.log(message)
-      var tunes = [];
-      for (let book in bookData) {
-        for (let edition in bookData[book]) {
-          for (let tune in bookData[book][edition]) {
-            console.log(tune)
-            if (tune.toLowerCase().match(this.message.toLowerCase())) {
-              tunes.push({
-                "tune":tune,
-                "book":book,
-                "edition": edition,
-                "page":bookData[book][edition][tune],
-                "key": tune + "." + book + "." + edition
-              })
-            }
-            // eslint-disable-next-line
-            // debugger
-          }
-        }
-      }
-      var tunesize = Object.keys(tunes).length;
-      if (tunesize > 12) {
-        tunes = []
-      }
-      return tunes
+    tuneInfo() {
+      return searchTunes(this.message)
     }
   }
 }
